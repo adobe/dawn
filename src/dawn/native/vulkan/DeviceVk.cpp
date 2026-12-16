@@ -1102,6 +1102,7 @@ void Device::DestroyImpl(DestroyReason reason) {
     ToBackend(GetPhysicalDevice())->GetVulkanInstance()->StopListeningForDeviceMessages(this);
 
     mStaticSamplerCache.clear();
+    mEmptyPassQuerySet = nullptr;
 
     if (mResourceTableLayout != VK_NULL_HANDLE) {
         fn.DestroyDescriptorSetLayout(mVkDevice, mResourceTableLayout, nullptr);
